@@ -137,3 +137,25 @@ async function setupDragAndDrop() {
 ```
 
 *Note: In some edge cases or specific OS versions, frontend-only listeners might be inconsistent. If issues arise, an alternative approach involves handling `WindowEvent::DragDrop` in Rust (`lib.rs`) and emitting custom events (`file-drop-hover`, `file-drop`) to the frontend.*
+
+### Windows Specific Note on Custom Protocols & Asset Read:
+On Windows (WebView2), custom URI schemes (like `tauri://`) are generally unsupported or problematic for `fetch()` and media loading (like `<img src="tauri://..." />`) due to strict CORS and security boundaries.
+
+Instead of hardcoding `"tauri://localhost"`, you **must** use the built-in `@tauri-apps/api/core` utility: `convertFileSrc()`.
+This utility automatically translates absolute file paths into the platform-specific asset protocol.
+- On macOS/Linux: It uses `asset://localhost/...` or `tauri://localhost/...`
+- On Windows: It typically generates `http://asset.localhost/...`
+
+**Do not try to manipulate the `tauri://` string directly, or it will fail on Windows.**
+
+**Example:**
+```typescript
+import { convertFileSrc } from '@tauri-apps/api/core';
+
+// ✅ Correct
+const imageSrc = convertFileSrc("C:\\Users\\example\\image.png");
+// Result on Windows: "http://asset.localhost/C%3A%5CUsers%5Cexample%5Cimage.png"
+
+// ❌ Incorrect (will fail on Windows)
+const badSrc = `tauri://localhost/C:/Users/example/image.png`;
+```
