@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:protocol-asset",
+    "fs:default",
+    "dialog:default",
+    "opener:default",
+    "fs:allow-app-write-recursive",
+    "fs:allow-app-read-recursive"
+  ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri App - Vanilla JS</title>
+  </head>
+  <body class="p-8 h-screen w-screen flex flex-col gap-6">
+    <h1 class="text-3xl font-bold text-center">Tauri v2 Scaffolding (Vanilla)</h1>
+
+    <div class="grid grid-cols-2 gap-4 h-full">
+      <div id="drop-zone" class="border-4 border-dashed border-gray-400 rounded-xl flex items-center justify-center bg-white shadow-sm transition-colors duration-200">
+        <p class="text-gray-500 font-medium">Drag and drop files here</p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="bg-white p-4 rounded-xl shadow-sm h-1/2 flex flex-col">
+          <h2 class="text-xl font-semibold mb-2">File Contents (Read)</h2>
+          <textarea id="file-content" class="w-full h-full p-2 border border-gray-300 rounded resize-none" readonly></textarea>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl shadow-sm h-1/2 flex flex-col">
+          <h2 class="text-xl font-semibold mb-2">Asset Preview (Image)</h2>
+          <div class="flex-1 border border-gray-300 rounded flex items-center justify-center overflow-hidden bg-gray-50">
+             <img id="asset-preview" class="max-w-full max-h-full object-contain hidden" />
+             <p id="asset-placeholder" class="text-gray-400 text-sm">Drop an image to preview</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col gap-2">
+      <h2 class="text-xl font-semibold">File Operations</h2>
+      <div class="flex gap-2">
+        <input type="text" id="write-path" placeholder="Path to save..." class="border p-2 rounded flex-1" />
+        <button id="write-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-medium transition-colors">Write File</button>
+      </div>
+      <p id="status-msg" class="text-sm text-green-600"></p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
